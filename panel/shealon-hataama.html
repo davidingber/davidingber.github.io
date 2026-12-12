@@ -352,8 +352,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
       </div>
       <div class="consent-field">
         <label class="consent-label">
-          <input type="checkbox" id="lf-consent" name="consent">
-          <span>אני מאשר/ת לקבל מיילים מדוד, בלי ספאם ועם אפשרות להסרה. (לא חובה, והשיחה לא תלויה בכך.)</span>
+          <input type="checkbox" id="lf-consent" name="consent" required aria-required="true">
+          <span>אני מאשר/ת לקבל מיילים מדוד, בלי ספאם ועם אפשרות להסרה.</span>
         </label>
       </div>
       <!-- honeypot — hidden from real visitors, spam bots tend to fill every field -->
@@ -492,6 +492,13 @@ document.querySelectorAll('.opt input').forEach(function (input) {
       err.textContent = 'צריך שם מלא, טלפון, ומייל תקין כדי שנוכל ליצור קשר.';
       err.classList.add('show');
       (!fullName ? form.full_name : !phone ? form.phone : form.email).focus();
+      return;
+    }
+
+    if (!form.consent.checked) {
+      err.textContent = 'צריך לאשר קבלת מיילים כדי להמשיך.';
+      err.classList.add('show');
+      form.consent.focus();
       return;
     }
 
