@@ -295,9 +295,14 @@ var VIDEO_EMBED_URL = "https://www.youtube.com/embed/U1TSLnIra6A";
       // כיבוי כתוביות יוטיוב (גם אם הצופה הפעיל "הצג תמיד כתוביות")
       window.onYouTubeIframeAPIReady = function () {
         try {
-          new YT.Player('ytFrame', { events: { onReady: function (e) {
-            try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (err) {}
-          } } });
+          var kill = function (pl) { try { pl.unloadModule('captions'); pl.unloadModule('cc'); } catch (err) {} };
+          new YT.Player('ytFrame', { events: {
+            onReady: function (e) { kill(e.target); },
+            onStateChange: function (e) {
+              kill(e.target);
+              if (e.data === 1) { var n = 0, t = setInterval(function () { kill(e.target); if (++n > 15) clearInterval(t); }, 1000); }
+            }
+          } });
         } catch (err) {}
       };
       var s = document.createElement('script');
