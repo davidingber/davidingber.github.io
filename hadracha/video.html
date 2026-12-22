@@ -285,7 +285,25 @@ var VIDEO_EMBED_URL = "https://www.youtube.com/embed/U1TSLnIra6A";
 (function () {
   if (VIDEO_EMBED_URL && VIDEO_EMBED_URL.indexOf('PASTE_YOUR') !== 0) {
     var wrap = document.getElementById('videoWrap');
-    wrap.innerHTML = '<iframe src="' + VIDEO_EMBED_URL + '" title="דוד אינגבר" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    var isYT = VIDEO_EMBED_URL.indexOf('youtube.com') !== -1;
+    var src = VIDEO_EMBED_URL;
+    if (isYT) {
+      src += (src.indexOf('?') === -1 ? '?' : '&') + 'cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    }
+    wrap.innerHTML = '<iframe id="ytFrame" src="' + src + '" title="דוד אינגבר" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    if (isYT) {
+      // כיבוי כתוביות יוטיוב (גם אם הצופה הפעיל "הצג תמיד כתוביות")
+      window.onYouTubeIframeAPIReady = function () {
+        try {
+          new YT.Player('ytFrame', { events: { onReady: function (e) {
+            try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (err) {}
+          } } });
+        } catch (err) {}
+      };
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
   }
 })();
 </script>
