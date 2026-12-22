@@ -566,10 +566,18 @@ var LEAD_API_URL = "https://api.davidingber.co.il/api/lead";
       try { if (r) localStorage.setItem('ad_ref', r); else r = localStorage.getItem('ad_ref') || ''; } catch (e) { /* no-op */ }
       return r;
     }
+    function metaIds() {
+      var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+      var fbc = ck('_fbc'), fbclid = new URLSearchParams(location.search).get('fbclid');
+      if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      return { event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), fbp: ck('_fbp'), fbc: fbc };
+    }
+    var meta = metaIds();
     var params = new URLSearchParams(location.search);
     var payload = {
       name: name,
       email: email,
+      event_id: meta.event_id, fbp: meta.fbp, fbc: meta.fbc,
       marketing_consent: consent ? 'yes' : 'no',
       source: 'hadracha-landing',
       ref: getAdRef(params),
@@ -602,7 +610,7 @@ var LEAD_API_URL = "https://api.davidingber.co.il/api/lead";
       }).catch(function () { /* הליד כבר נשמר מקומית כגיבוי */ });
     }
 
-    var q = new URLSearchParams({ name: name }).toString();
+    var q = new URLSearchParams({ name: name, eid: meta.event_id }).toString();
     Promise.race([sent, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
       location.href = 'thank-you.html?' + q;
     });

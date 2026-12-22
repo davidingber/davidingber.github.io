@@ -1226,9 +1226,17 @@ function buildPaymentUrl(d) {
       try { if (r) localStorage.setItem('ad_ref', r); else r = localStorage.getItem('ad_ref') || ''; } catch (e) { /* no-op */ }
       return r;
     }
+    function metaIds() {
+      var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+      var fbc = ck('_fbc'), fbclid = new URLSearchParams(location.search).get('fbclid');
+      if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      return { event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), fbp: ck('_fbp'), fbc: fbc };
+    }
+    var meta = metaIds();
     var params = new URLSearchParams(location.search);
     var payload = {
       name: name, email: email, phone: phone,
+      event_id: meta.event_id, fbp: meta.fbp, fbc: meta.fbc,
       marketing_consent: form.consent.checked ? 'yes' : 'no',
       product: 'kurs-lo-lefached', price: 87,
       source: 'kurs-sales-page',
@@ -1251,7 +1259,7 @@ function buildPaymentUrl(d) {
       sent = fetch(LEAD_API_URL, sendOpts).catch(function () { return fetch(SHEET_WEBAPP_URL, sendOpts); }).catch(function () {});
     }
 
-    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 87, currency: 'ILS' }); } catch (x) { /* no-op */ }
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 87, currency: 'ILS' }, { eventID: meta.event_id }); } catch (x) { /* no-op */ }
     // ממתינים לתשובה (עד 1.2 שניות) כדי שגיבוי הגיליון יספיק לצאת אם הפונקציה לא זמינה
     Promise.race([sent, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
       if (isSet(PAYMENT_URL)) {
