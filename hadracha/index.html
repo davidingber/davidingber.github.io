@@ -2,13 +2,28 @@
 <html lang="he" dir="rtl">
 <head><script>if(location.hostname==="davidingber.github.io")location.replace("https://davidingber.co.il"+location.pathname+location.search+location.hash)</script>
 <script>
-/* המודעה לפעמים מגיעה עם עוגן (למשל #formSection) שגורם לדפדפן לקפוץ מיד לטופס
-   ולדלג על כל תוכן הדף. מסירים את העוגן מיד כדי שהביקור תמיד יתחיל מלמעלה —
-   לחיצה על כפתורי ה-CTA בעמוד עדיין תגלול לטופס כרגיל. */
+/* המודעה לפעמים גורמת לדפדפן לקפוץ מיד לסוף הדף/לטופס במקום להתחיל מלמעלה —
+   גם עוגן בכתובת (למשל #formSection) וגם שחזור מיקום גלילה של הדפדפן (bfcache)
+   יכולים לגרום לזה. מבטלים את שני המנגנונים, ומוודאים שוב שהגלילה בראש הדף
+   למשך השנייה הראשונה — לחיצה על כפתורי ה-CTA בעמוד עדיין תגלול לטופס כרגיל. */
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 if (location.hash) {
   history.replaceState(null, '', location.pathname + location.search);
 }
-window.addEventListener('load', function () { window.scrollTo(0, 0); });
+(function () {
+  var tries = 0, stopped = false;
+  function stop() { stopped = true; clearInterval(id); }
+  var id = setInterval(function () {
+    if (stopped) return;
+    window.scrollTo(0, 0);
+    if (++tries > 20) stop();
+  }, 100);
+  // ביקור אמיתי שמתחיל לגלול בעצמו עוצר מיד את התיקון — לא נאבקים בגלילה של המבקר
+  ['touchstart', 'wheel', 'keydown', 'click'].forEach(function (evt) {
+    window.addEventListener(evt, stop, { passive: true, once: true });
+  });
+  window.addEventListener('load', function () { if (!stopped) window.scrollTo(0, 0); });
+})();
 </script>
 <meta charset="UTF-8">
   <!-- Meta Pixel -->
