@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head><script>if(location.hostname==="davidingber.github.io")location.replace("https://davidingber.co.il"+location.pathname+location.search+location.hash)</script>
+<script>
+/* המודעה לפעמים גורמת לדפדפן לקפוץ מיד לסוף הדף/לטופס במקום להתחיל מלמעלה —
+   גם עוגן בכתובת (למשל #formSection) וגם שחזור מיקום גלילה של הדפדפן (bfcache)
+   יכולים לגרום לזה. מבטלים את שני המנגנונים, ומוודאים שוב שהגלילה בראש הדף
+   למשך השנייה הראשונה — לחיצה על כפתורי ה-CTA בעמוד עדיין תגלול לטופס כרגיל. */
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+if (location.hash) {
+  history.replaceState(null, '', location.pathname + location.search);
+}
+(function () {
+  var tries = 0, stopped = false;
+  function stop() { stopped = true; clearInterval(id); }
+  var id = setInterval(function () {
+    if (stopped) return;
+    window.scrollTo(0, 0);
+    if (++tries > 20) stop();
+  }, 100);
+  // ביקור אמיתי שמתחיל לגלול בעצמו עוצר מיד את התיקון — לא נאבקים בגלילה של המבקר
+  ['touchstart', 'wheel', 'keydown', 'click'].forEach(function (evt) {
+    window.addEventListener(evt, stop, { passive: true, once: true });
+  });
+  window.addEventListener('load', function () { if (!stopped) window.scrollTo(0, 0); });
+})();
+</script>
 <meta charset="UTF-8">
   <!-- Meta Pixel -->
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3545045615515752');fbq('track','PageView');</script>
@@ -253,8 +277,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div class="reveal" style="animation-delay:0ms"><span class="eyebrow">הדרכה חינמית · תרגול מונחה לרגע האמת</span></div>
     <div class="spacer-s"></div>
     <p class="hero-lead reveal" style="animation-delay:60ms">אם גם אצלך החרדה מתחילה מדופק, סחרחורת, או מחשבה אחת קטנה שמיד שולחת את הראש לסרט…</p>
-    <h1 class="reveal" style="animation-delay:120ms">בהדרכה קצרה וממוקדת תדע מה לעשות בדקות הראשונות של החרדה, כדי לא להיכנס לסחרור גדול יותר.</h1>
-    <p class="hero-benefit reveal" style="animation-delay:140ms">כדי שהחרדה תפסיק להכתיב לך מה אתה מסוגל לעשות.</p>
+    <h1 class="reveal" style="animation-delay:120ms">בהדרכה קצרה וממוקדת אפשר לדעת מה לעשות בדקות הראשונות של החרדה, כדי לא להיכנס לסחרור גדול יותר.</h1>
+    <p class="hero-benefit reveal" style="animation-delay:140ms">כדי שהחרדה תפסיק להכתיב לך מה אפשר לעשות.</p>
     <ul class="no-list reveal" style="animation-delay:160ms">
       <li>בלי להכריח את עצמך להירגע</li>
       <li>בלי להילחם בכל מחשבה</li>
@@ -266,8 +290,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     </div>
     <div class="hero-proof reveal" style="animation-delay:260ms">
       <p class="quote-title">הגיע מבולבל, חרד ומפוחד — וקנה בחזרה את השקט ואת החיים שלו</p>
-      <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-3.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-        <img class="quote-shot" src="img/testimonial-3.jpg" alt="הודעת תודה מלקוח על השינוי שחל אצלו בטיפול" loading="lazy" width="760" height="654">
+      <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-3.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+        <img class="quote-shot" src="/hadracha/img/marked-3.jpg" alt="הודעת תודה מלקוח על השינוי שחל אצלו בטיפול" width="760" height="654">
         <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
       </button>
     </div>
@@ -277,7 +301,7 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
 
   <section class="reveal" style="animation-delay:0ms">
     <div class="mock-wrap">
-      <img src="img/mockup.jpg" alt="ההדרכה 'מה לעשות כשהחרדה עולה' על מסך מחשב וטלפון, עם תרגול מונחה קצר שלוקח 5 דקות" loading="lazy" width="1500" height="1000">
+      <img src="/hadracha/img/mockup.jpg" alt="ההדרכה 'מה לעשות כשהחרדה עולה' על מסך מחשב וטלפון, עם תרגול מונחה קצר שלוקח 5 דקות" width="1500" height="1000">
     </div>
     <p class="mock-caption">עזרה ראשונה לרגע שבו החרדה עולה — לא עוד קורס ארוך.</p>
   </section>
@@ -288,8 +312,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div style="max-width:60ch;margin:0 auto;padding:0 20px">
       <h2 class="center">הרגע שאנחנו מדברים עליו</h2>
       <div class="copy-block center">
-        <p>אולי אתה מכיר את הרגע הזה. פתאום משהו מתחיל. הדופק משתנה. יש תחושה בחזה. סחרחורת. מחשבה מפחידה. תחושה שמשהו לא בסדר.</p>
-        <p>ובתוך שניות אתה כבר לא רק מרגיש חרדה — אתה מתחיל <em>לעשות משהו</em> עם החרדה:</p>
+        <p>אולי הרגע הזה מוכר. פתאום משהו מתחיל. הדופק משתנה. יש תחושה בחזה. סחרחורת. מחשבה מפחידה. תחושה שמשהו לא בסדר.</p>
+        <p>ובתוך שניות זו כבר לא רק תחושת חרדה — זו הופכת לניסיון <em>לעשות משהו</em> עם החרדה:</p>
       </div>
       <ul class="escalate">
         <li>לבדוק את הגוף</li>
@@ -297,11 +321,11 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
         <li>לנשום בצורה מסוימת</li>
         <li>לבדוק אם זה כבר עובר</li>
         <li>לשכנע את עצמך שהכול בסדר</li>
-        <li>לחפש סימן שאתה חוזר לעצמך</li>
+        <li>לחפש סימן של חזרה לעצמך</li>
       </ul>
       <p class="center muted" style="max-width:60ch;margin:0 auto">ולפעמים דווקא שם מתחיל הסיבוב שמגדיל את כל האירוע.</p>
       <div class="cycle-wrap">
-        <img src="img/cycle.jpg" alt="מעגל החרדה: תחושה בגוף, מחשבה, בדיקה, ניסיון להירגע, ועוד תשומת לב לחרדה — וחוזר חלילה" loading="lazy" width="1400" height="933">
+        <img src="/hadracha/img/cycle.jpg" alt="מעגל החרדה: תחושה בגוף, מחשבה, בדיקה, ניסיון להירגע, ועוד תשומת לב לחרדה — וחוזר חלילה" width="1400" height="933">
       </div>
       <div class="highlight">ההדרכה הזאת נועדה בדיוק לרגע הזה. לא כדי להבטיח שהחרדה תיעלם בתוך שתי דקות — אלא כדי לעזור לך לדעת איך סוף סוף לפגוש אותה אחרת כשהיא מגיעה.</div>
     </div>
@@ -315,37 +339,37 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div class="lessons">
       <div class="lesson reveal" style="animation-delay:0ms">
         <div class="lesson-head">
-          <div class="icon-badge"><img src="img/icon-sensation.png" alt="" width="52" height="52"><div class="num">1</div></div>
+          <div class="icon-badge"><img src="/hadracha/img/icon-sensation.png" alt="" width="52" height="52"><div class="num">1</div></div>
           <h3>מה קורה בדקות הראשונות שבהן החרדה עולה</h3>
         </div>
         <p>תבין למה לפעמים התחושה הראשונית היא רק החלק הראשון, ומה שקורה אחריה הוא זה שהופך אותה לאירוע הרבה יותר גדול.</p>
       </div>
       <div class="lesson reveal" style="animation-delay:60ms">
         <div class="lesson-head">
-          <div class="icon-badge"><img src="img/icon-trap.png" alt="" width="52" height="52"><div class="num">2</div></div>
+          <div class="icon-badge"><img src="/hadracha/img/icon-trap.png" alt="" width="52" height="52"><div class="num">2</div></div>
           <h3>לזהות את "מלכודת ההרגעה"</h3>
         </div>
-        <p>הרגע שבו אתה מתחיל לבדוק: "זה כבר יורד?", "אני נרגע?", "למה אני עדיין מרגיש את זה?" ותגלה למה דווקא המרדף אחרי ההקלה יכול להשאיר את תשומת הלב שלך נעולה על החרדה.</p>
+        <p>הרגע שבו מתחילה הבדיקה: "זה כבר יורד?", "כבר נרגעתי?", "למה זה עדיין כאן?" ומתגלה למה דווקא המרדף אחרי ההקלה יכול להשאיר את תשומת הלב שלך נעולה על החרדה.</p>
       </div>
       <div class="lesson reveal" style="animation-delay:120ms">
         <div class="lesson-head">
-          <div class="icon-badge"><img src="img/icon-regulate.png" alt="" width="52" height="52"><div class="num">3</div></div>
+          <div class="icon-badge"><img src="/hadracha/img/icon-regulate.png" alt="" width="52" height="52"><div class="num">3</div></div>
           <h3>מה לעשות במקום להיכנס מיד למאבק</h3>
         </div>
-        <p>תקבל דרך פשוטה להגיב למה שקורה — בלי לנסות לנצח את הגוף, בלי להתווכח עם כל מחשבה, ובלי להפוך את ההרגעה לתנאי לכך שתוכל להמשיך.</p>
+        <p>זו דרך פשוטה להגיב למה שקורה — בלי לנסות לנצח את הגוף, בלי להתווכח עם כל מחשבה, ובלי להפוך את ההרגעה לתנאי להמשך.</p>
         <p class="lesson-note">תיוג · הסכמה · ויסות · פעולה</p>
       </div>
       <div class="lesson reveal" style="animation-delay:180ms">
         <div class="lesson-head">
-          <div class="icon-badge"><img src="img/icon-choice.png" alt="" width="52" height="52"><div class="num">4</div></div>
+          <div class="icon-badge"><img src="/hadracha/img/icon-choice.png" alt="" width="52" height="52"><div class="num">4</div></div>
           <h3>השאלה שמחזירה אותך מהחרדה אל החיים</h3>
         </div>
-        <p>במקום שכל תשומת הלב תהיה על "איך אני גורם לזה לעבור?" — נלמד להעביר את מרכז הכובד לשאלה אחרת: "מה הייתי רוצה לעשות עכשיו, גם אם החרדה נמצאת כאן?"</p>
-        <p>זו לא התעלמות מהחרדה. זו התחלה של מערכת יחסים אחרת איתה — לפעול למרות, כי כך החרדה היא לא מרכז החיים שלך, וכך מטרת חייך היא לא שלא תחווה חרדה.</p>
+        <p>במקום שכל תשומת הלב תהיה על "איך לגרום לזה לעבור?" — נלמד להעביר את מרכז הכובד לשאלה אחרת: "מה הייתי רוצה לעשות עכשיו, גם אם החרדה נמצאת כאן?"</p>
+        <p>זו לא התעלמות מהחרדה. זו התחלה של מערכת יחסים אחרת איתה — לפעול למרות, כי כך החרדה היא לא מרכז החיים שלך, וכך מטרת החיים שלך היא לא היעדר חרדה.</p>
       </div>
       <div class="lesson reveal" style="animation-delay:240ms">
         <div class="lesson-head">
-          <div class="icon-badge"><img src="img/icon-practice.png" alt="" width="52" height="52"><div class="num">5</div></div>
+          <div class="icon-badge"><img src="/hadracha/img/icon-practice.png" alt="" width="52" height="52"><div class="num">5</div></div>
           <h3>תרגול מונחה לרגע שבו החרדה כבר שם</h3>
         </div>
         <p>בסוף ההדרכה תקבל גם תרגול קצר שאפשר לחזור אליו ברגעים שבהם הכול מתחיל לעלות. המטרה שלו אינה "להעלים" את החרדה, אלא לעזור לך להתמצא במה שקורה, ליצור מעט מרחק מהבהלה סביב התחושה, ולבחור את הצעד הבא שלך.</p>
@@ -358,8 +382,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
   <section class="section-alt" style="margin:0 -20px">
     <div style="max-width:60ch;margin:0 auto;padding:0 20px" class="copy-block center">
       <h2>למה יצרתי את ההדרכה הזאת?</h2>
-      <p>יש היום המון מידע על חרדה. רוב האנשים שמתמודדים איתה כבר שמעו לפחות פעם אחת: "תנשום." "תחשוב חיובי." "תזכיר לעצמך שזה רק חרדה." "תנסה להירגע."</p>
-      <p>אבל ברגע האמת הבעיה היא לא תמיד שחסר לך עוד מידע. לפעמים הבעיה היא שכל המערכת שלך עסוקה בדבר אחד: לגרום לחרדה להיעלם לפני שתוכל להרגיש שוב בטוח. וככל שהמוח לומד שצריך קודם להיפטר מהתחושה כדי להמשיך בחיים — כך עצם הופעת החרדה יכולה להתחיל להרגיש יותר ויותר מאיימת.</p>
+      <p>יש היום המון מידע על חרדה. רוב האנשים שמתמודדים איתה כבר שמעו לפחות פעם אחת: "לנשום." "לחשוב חיובי." "להזכיר לעצמך שזה רק חרדה." "לנסות להירגע."</p>
+      <p>אבל ברגע האמת הבעיה היא לא תמיד שחסר לך עוד מידע. לפעמים הבעיה היא שכל המערכת שלך עסוקה בדבר אחד: לגרום לחרדה להיעלם לפני שחוזרת תחושת הביטחון. וככל שהמוח לומד שצריך קודם להיפטר מהתחושה כדי להמשיך בחיים — כך עצם הופעת החרדה יכולה להתחיל להרגיש יותר ויותר מאיימת.</p>
       <p>לכן יצרתי את <strong style="color:var(--ink)">"מה לעשות כשהחרדה עולה"</strong> — כדי לתת לך נקודת התחלה אחרת. לא עוד מלחמה בחרדה, אלא דרך להתחיל להגיב אליה אחרת.</p>
     </div>
   </section>
@@ -422,36 +446,36 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div class="quotes-grid">
       <figure class="testimonial-card reveal" style="animation-delay:180ms">
         <figcaption>"הטיפול העניק לי חופש ועצמאות — פחד הנהיגה שהיה לי במשך שנים נעלם לאט לאט, והיום אני נוהגת באופן יומיומי."</figcaption>
-        <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-1.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-          <img class="quote-shot" src="img/testimonial-1.jpg" alt="הודעת וואטסאפ מלקוחה על הטיפול והחזרה לנהיגה יומיומית" loading="lazy" width="760" height="1012">
+        <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-1.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+          <img class="quote-shot" src="/hadracha/img/marked-1.jpg" alt="הודעת וואטסאפ מלקוחה על הטיפול והחזרה לנהיגה יומיומית" width="760" height="1012">
           <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
         </button>
       </figure>
       <figure class="testimonial-card reveal" style="animation-delay:240ms">
         <figcaption>"לאט לאט מצליחה לעשות יותר דברים שפעם היו מלחיצים אותי, ויודעת לקבל תחושה לא נעימה בחמלה בלי להגיע להתקף חרדה."</figcaption>
-        <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-2.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-          <img class="quote-shot" src="img/testimonial-2.jpg" alt="הודעת וואטסאפ מלקוחה על ההתקדמות ההדרגתית וההתמודדות בחמלה" loading="lazy" width="760" height="871">
+        <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-2.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+          <img class="quote-shot" src="/hadracha/img/marked-2.jpg" alt="הודעת וואטסאפ מלקוחה על ההתקדמות ההדרגתית וההתמודדות בחמלה" width="760" height="871">
           <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
         </button>
       </figure>
       <figure class="testimonial-card reveal" style="animation-delay:300ms">
         <p class="quote-title">מהבחור הכפוף והחסר ביטחון, לבחור הזקוף ומלא ביטחון עצמי</p>
-        <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-4.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-          <img class="quote-shot" src="img/testimonial-4.jpg" alt="הודעת וואטסאפ מלקוח על התהליך ועל החזרה לביטחון עצמי" loading="lazy" width="760" height="644">
+        <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-4.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+          <img class="quote-shot" src="/hadracha/img/marked-4.jpg" alt="הודעת וואטסאפ מלקוח על התהליך ועל החזרה לביטחון עצמי" width="760" height="644">
           <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
         </button>
       </figure>
       <figure class="testimonial-card reveal" style="animation-delay:360ms">
         <p class="quote-title">מתהליך שלפעמים היה מדהים, למי שהיום בטוח בעצמו ולא מפחד ממה שיגיע</p>
-        <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-5.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-          <img class="quote-shot" src="img/testimonial-5.jpg" alt="הודעת וואטסאפ מלקוח על סיום התהליך ועל הביטחון העצמי שרכש" loading="lazy" width="760" height="1131">
+        <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-5.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+          <img class="quote-shot" src="/hadracha/img/marked-5.jpg" alt="הודעת וואטסאפ מלקוח על סיום התהליך ועל הביטחון העצמי שרכש" width="760" height="1131">
           <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
         </button>
       </figure>
       <figure class="testimonial-card reveal" style="animation-delay:420ms">
         <p class="quote-title">מלראות איפה התחילה, ללמוד להאמין בעצמה וביכולות שרכשה</p>
-        <button type="button" class="quote-shot-btn" data-lightbox-src="img/testimonial-6.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
-          <img class="quote-shot" src="img/testimonial-6.jpg" alt="הודעת וואטסאפ מלקוחה על התהליך ועל הביטחון העצמי שרכשה" loading="lazy" width="760" height="492">
+        <button type="button" class="quote-shot-btn" data-lightbox-src="/hadracha/img/marked-6.jpg" aria-label="הצגת ההודעה המלאה בהגדלה">
+          <img class="quote-shot" src="/hadracha/img/marked-6.jpg" alt="הודעת וואטסאפ מלקוחה על התהליך ועל הביטחון העצמי שרכשה" width="760" height="492">
           <span class="quote-shot-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>להצגת ההודעה המלאה</span>
         </button>
       </figure>
@@ -461,7 +485,7 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="סגירת התמונה">×</button>
       <img id="lightboxImg" src="" alt="הודעת וואטסאפ מלקוחה, בהגדלה">
     </div>
-    <div class="highlight" style="margin-top:26px">המטרה היא לא להפוך לאדם שלעולם לא מרגיש חרדה. המטרה היא שהחרדה תפסיק להיות זו שקובעת לך מה אתה מסוגל לעשות.</div>
+    <div class="highlight" style="margin-top:26px">המטרה היא לא להפוך לאדם שלעולם לא מרגיש חרדה. המטרה היא שהחרדה תפסיק להיות זו שקובעת לך מה אפשר לעשות.</div>
     <div class="cta-wrap">
       <a href="#formSection" class="cta">אני רוצה לקבל את ההדרכה</a>
     </div>
@@ -471,9 +495,9 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
 
   <section class="section-alt" style="margin:0 -20px">
     <div style="max-width:60ch;margin:0 auto;padding:0 20px" class="about">
-      <div class="about-photo"><img src="img/david.jpg" alt="דוד אינגבר" loading="lazy" width="560" height="560"></div>
+      <div class="about-photo"><img src="/hadracha/img/david.jpg" alt="דוד אינגבר" width="560" height="560"></div>
       <h2 class="center">מי אני ולמה בניתי את התהליך הזה?</h2>
-      <p>אם עוד לא יצא לנו להכיר, נעים מאוד. אני <span class="lead-name">דוד אינגבר</span>, מטפל רגשי כבר 6 שנים, עם מעל <strong style="color:var(--ink)">1,300 שעות</strong> ליווי אחד על אחד בעבודה עם חרדה, טראומה, מחשבות טורדניות, חרדת בריאות והימנעויות.</p>
+      <p>אם עוד לא יצא לנו להכיר, נעים מאוד. אני <span class="lead-name">דוד אינגבר</span>, מטפל רגשי כבר 6 שנים, עם מעל <strong style="color:var(--ink)">1,400 שעות</strong> ליווי אחד על אחד בעבודה עם חרדה, טראומה, מחשבות טורדניות, חרדת בריאות והימנעויות.</p>
       <p>הגישה שלי לא נולדה רק מהקליניקה — היא התחילה גם ממני, מהפחד שלי מהתחושות ומהמחשבות שלי. הלכתי ללמוד LI-CBT וזה נתן לי כלים, אבל הפכתי ללוחם טוב יותר ועדיין חייתי בתוך מלחמה. משם הגעתי ל-ACT, מיינדפולנס, NLP, טראנס ועבודה עם הגוף, עד שהתחבר לי החלק שבאמת היה חסר: <strong style="color:var(--ink)">הורות עצמית מיטיבה</strong> — לא להיבלע בחרדה ולא להילחם בה, אלא להבין שיש בי חלק שמפחד, ויש בי גם חלק שיודע להקשיב לו ולבחור איך לחיות. משם נולדה המתודה: <span class="method-name">"חוזרים לסמוך על עצמנו"</span>.</p>
       <div class="cta-wrap">
         <a href="#formSection" class="cta">אני רוצה לקבל את ההדרכה</a>
@@ -566,10 +590,18 @@ var LEAD_API_URL = "https://api.davidingber.co.il/api/lead";
       try { if (r) localStorage.setItem('ad_ref', r); else r = localStorage.getItem('ad_ref') || ''; } catch (e) { /* no-op */ }
       return r;
     }
+    function metaIds() {
+      var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+      var fbc = ck('_fbc'), fbclid = new URLSearchParams(location.search).get('fbclid');
+      if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      return { event_id: 'ev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), fbp: ck('_fbp'), fbc: fbc };
+    }
+    var meta = metaIds();
     var params = new URLSearchParams(location.search);
     var payload = {
       name: name,
       email: email,
+      event_id: meta.event_id, fbp: meta.fbp, fbc: meta.fbc,
       marketing_consent: consent ? 'yes' : 'no',
       source: 'hadracha-landing',
       ref: getAdRef(params),
@@ -602,9 +634,9 @@ var LEAD_API_URL = "https://api.davidingber.co.il/api/lead";
       }).catch(function () { /* הליד כבר נשמר מקומית כגיבוי */ });
     }
 
-    var q = new URLSearchParams({ name: name }).toString();
+    var q = new URLSearchParams({ name: name, eid: meta.event_id }).toString();
     Promise.race([sent, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
-      location.href = 'thank-you.html?' + q;
+      location.href = '/hadracha/thank-you.html?' + q;
     });
   });
 })();
