@@ -92,8 +92,10 @@ h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp
 .footer{text-align:center;padding:38px 20px 0;color:var(--ink-faint);font-size:.92rem}
 .footer-legal{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px}
 .footer-legal a{color:var(--ink-faint)}
-.footer-wa{margin-top:10px;font-size:.86rem}
-.footer-wa a{color:var(--ink-soft);font-weight:600}
+.footer-wa{margin-top:10px;font-size:1.15rem;font-weight:600;color:var(--ink)}
+.footer-wa a{color:var(--gold-deep);font-weight:700}
+.wa-highlight{display:inline-block;margin-top:18px;font-size:1.2rem;font-weight:700;color:var(--ink);background:var(--gold-tint);border:1px solid rgba(169,118,27,0.32);border-radius:999px;padding:12px 24px}
+.wa-highlight a{color:var(--gold-deep)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 .a11y-toggle{position:fixed;z-index:100;left:18px;bottom:18px;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:23px;box-shadow:0 12px 32px rgba(20,43,32,0.32);cursor:pointer}
@@ -121,7 +123,8 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
   <div class="check reveal" style="animation-delay:0ms" aria-hidden="true">✓</div>
   <div class="reveal" style="animation-delay:20ms"><span class="eyebrow">התשובות התקבלו</span></div>
   <h1 class="reveal" style="animation-delay:60ms">מעולה, נדבר בקרוב.</h1>
-  <p class="sub reveal" style="animation-delay:120ms">מדובר בשיחה טלפונית קצרה של 20 דקות וללא עלות. אני אכתוב בוואטסאפ לתיאום זמן שנוח לשנינו. אין צורך להכין שום דבר מיוחד לשיחה — אפשר פשוט להגיע כמו תמיד.</p>
+  <p class="sub reveal" style="animation-delay:120ms">מדובר בשיחה טלפונית קצרה של 20 דקות וללא עלות. אין צורך להכין שום דבר מיוחד לשיחה — אפשר פשוט להגיע כמו תמיד.</p>
+  <div class="wa-highlight reveal" style="animation-delay:140ms">📱 אני אכתוב לך בוואטסאפ לתיאום זמן שנוח לשנינו</div>
 
   <div class="video-card reveal" style="animation-delay:160ms">
     <div class="video-wrap" id="videoWrap">
