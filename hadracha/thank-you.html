@@ -274,6 +274,31 @@ var VIDEO_EMBED_URL = "https://www.youtube.com/embed/vYPWosBVf2k";
     }
     wrap.innerHTML = '<iframe id="ytFrame" src="' + src + '" title="דוד אינגבר" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     if (isYT) {
+    // מעקב צפייה: אירועי פיקסל VideoPlay ו-VideoProgress (25/50/75/100) עם ה-ref של המודעה
+    var vtSent = {}, vtTimer = null, vtRef = '';
+    try { vtRef = localStorage.getItem('ad_ref') || ''; } catch (err) {}
+    var vtTrack = function (name, params) {
+      var key = name + (params.percent || '');
+      if (vtSent[key]) return; vtSent[key] = true;
+      params.video = 'welcome'; if (vtRef) params.ref = vtRef;
+      try { if (window.fbq) fbq('trackCustom', name, params); } catch (err) {}
+    };
+    var vtState = function (e) {
+      try {
+        var pl = e.target;
+        if (e.data === 1) {
+          vtTrack('VideoPlay', {});
+          if (!vtTimer) vtTimer = setInterval(function () {
+            var d = pl.getDuration(); if (!d) return;
+            var p = pl.getCurrentTime() / d * 100;
+            [25, 50, 75].forEach(function (m) { if (p >= m) vtTrack('VideoProgress', { percent: m }); });
+          }, 1000);
+        } else {
+          if (vtTimer) { clearInterval(vtTimer); vtTimer = null; }
+          if (e.data === 0) vtTrack('VideoProgress', { percent: 100 });
+        }
+      } catch (err) {}
+    };
       // כיבוי כתוביות יוטיוב (גם אם הצופה הפעיל "הצג תמיד כתוביות")
       window.onYouTubeIframeAPIReady = function () {
         try {
@@ -282,6 +307,7 @@ var VIDEO_EMBED_URL = "https://www.youtube.com/embed/vYPWosBVf2k";
             onReady: function (e) { kill(e.target); },
             onStateChange: function (e) {
               kill(e.target);
+              vtState(e);
               if (e.data === 1) { var n = 0, t = setInterval(function () { kill(e.target); if (++n > 15) clearInterval(t); }, 1000); }
             }
           } });
