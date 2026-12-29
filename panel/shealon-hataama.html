@@ -129,13 +129,6 @@ textarea::placeholder{color:var(--ink-faint)}
 .final-note{max-width:52ch;margin:0 auto;text-align:center;color:var(--ink-soft)}
 .final-note p{margin-top:.7em}
 
-.success{display:none;text-align:center;background:var(--bg-soft);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:44px 26px 38px;box-shadow:var(--shadow)}
-.success.show{display:block;animation:rise .5s var(--ease) forwards}
-.success .check{width:60px;height:60px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(180deg,var(--gold-soft),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(169,118,27,0.32)}
-.success .check svg{width:28px;height:28px}
-.success h2{margin-bottom:12px}
-.success p{color:var(--ink-soft);max-width:44ch;margin-inline:auto}
-.success .wa{display:inline-block;margin-top:18px;color:var(--gold-deep);font-weight:600;text-decoration:underline}
 
 .signature{text-align:center;margin-top:6px;color:var(--ink-faint);font-size:.98rem;font-weight:600}
 .signature .role{color:var(--ink-faint);font-weight:400}
@@ -179,7 +172,7 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div class="spacer-s"></div>
     <h1 class="reveal" style="animation-delay:60ms">לפני שאנחנו מדברים, חשוב לי להבין קצת יותר <span class="mark">מה עובר עליך היום</span>.</h1>
     <p class="sub reveal" style="animation-delay:120ms">אין פה תשובות נכונות. אתה גם לא צריך להוכיח שאתה "סובל מספיק" כדי להתאים.</p>
-    <p class="sub no-pressure reveal" style="animation-delay:160ms">המטרה של השאלון היא להבין <strong>איפה החרדה פוגשת אותך בחיים</strong>, מה כבר ניסית, ומה היית רוצה שייראה אחרת. אם נראה שיש התאמה ראשונית, נמשיך לשיחת התאמה — שיחת זום קצרה של 20 דקות — ונבדוק יחד אם התהליך באמת נכון עבורך.</p>
+    <p class="sub no-pressure reveal" style="animation-delay:160ms">המטרה של השאלון היא להבין <strong>איפה החרדה פוגשת אותך בחיים</strong>, מה כבר ניסית, ומה היית רוצה שייראה אחרת. אם נראה שיש התאמה ראשונית, נמשיך לשיחת התאמה — שיחה טלפונית קצרה של 20 דקות — ונבדוק יחד אם התהליך באמת נכון עבורך.</p>
   </section>
 
   <div class="spacer-l"></div>
@@ -376,15 +369,6 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
 
   </form>
 
-  <div class="success" id="successBox">
-    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#142B20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h2>תודה שהקדשת לזה את הזמן</h2>
-    <p>קיבלתי את התשובות שלך ואני אעבור עליהן בעצמי לפני השיחה שנקבע, כדי שנגיע מוכנים לדבר על מה שבאמת חשוב לך. בשיחה עצמה נבדוק ביחד אם "חוזרים לסמוך על עצמנו" הוא הצעד הנכון עבורך.</p>
-    <p style="margin-top:20px;font-size:.92rem;color:var(--ink-faint)">זה השלב האחרון: בחר זמן פנוי והשאר פרטים לאישור, ונקבע שיחת זום קצרה של 20 דקות וללא עלות — קישור ההתחברות לשיחה יישלח אליך במייל, ובה תוכל גם לשאול כל שאלה נוספת שחשובה לך לפני ההצטרפות.</p>
-    <div id="calendlyWidget" style="min-width:260px;height:650px;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"></div>
-    <a class="wa" href="https://wa.me/972559930227" target="_blank" rel="noopener">יש שאלה בינתיים? אפשר לכתוב לי בוואטסאפ</a>
-  </div>
-
   <div class="spacer-l"></div>
   <div class="signature center">דוד אינגבר <span class="role">| חוזרים לסמוך על עצמנו</span></div>
 
@@ -466,7 +450,6 @@ document.querySelectorAll('.opt input').forEach(function (input) {
   var form = document.getElementById('fitForm');
   var btn = document.getElementById('submitBtn');
   var err = document.getElementById('errorMsg');
-  var successBox = document.getElementById('successBox');
 
   function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
   function checkedValues(name) {
@@ -545,34 +528,15 @@ document.querySelectorAll('.opt input').forEach(function (input) {
       localStorage.setItem('fit_questionnaire_leads', JSON.stringify(stored));
     } catch (e) { /* no-op */ }
 
-    function initCalendlyWidget(tries) {
-      tries = tries || 0;
-      if (window.Calendly) {
-        window.Calendly.initInlineWidget({
-          url: 'https://calendly.com/davidiingber/meet-with-me?hide_gdpr_banner=1&background_color=fffdf8&text_color=1b3a2c&primary_color=a9761b',
-          parentElement: document.getElementById('calendlyWidget'),
-          prefill: { name: fullName, email: email }
-        });
-      } else if (tries < 20) {
-        // widget.js נטען async — ממתינים לו עד חצי שנייה לפני שמוותרים
-        setTimeout(function () { initCalendlyWidget(tries + 1); }, 100);
-      }
+    var redirected = false;
+    function goToThankYou() {
+      if (redirected) return;
+      redirected = true;
+      window.location.href = 'shealon-thank-you.html';
     }
-
-    function showSuccess() {
-      form.style.display = 'none';
-      successBox.classList.add('show');
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      var fill = document.getElementById('progressFill');
-      if (fill) fill.style.width = '100%';
-      initCalendlyWidget();
-    }
-
-    // מציגים הצלחה מיד — התשובות כבר נשמרו מקומית, ואין סיבה להשאיר את המשתמש מחכה
-    // לתשובת השרת (שיכולה לפעמים להתעכב) לפני שהוא רואה את הלוח לקביעת שיחה.
-    showSuccess();
 
     if (!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf('PASTE_YOUR') === 0) {
+      goToThankYou();
       return;
     }
 
@@ -585,7 +549,10 @@ document.querySelectorAll('.opt input').forEach(function (input) {
     };
     fetch(LEAD_API_URL, sendOpts).catch(function () {
       return fetch(SHEET_WEBAPP_URL, sendOpts);
-    }).catch(function () { /* גם אם הרשת נכשלה, התשובות כבר נשמרו מקומית */ });
+    }).catch(function () { /* גם אם הרשת נכשלה, התשובות כבר נשמרו מקומית */ }).then(goToThankYou);
+
+    // לא מחכים יותר מדי לרשת לפני שעוברים לדף התודה
+    setTimeout(goToThankYou, 1200);
   });
 })();
 
@@ -610,17 +577,6 @@ document.querySelectorAll('.opt input').forEach(function (input) {
     };
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
-})();
-</script>
-
-<script src="https://assets.calendly.com/assets/external/widget.js" data-auto-load="false" async></script>
-<script>
-(function () {
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.event === 'calendly.event_scheduled') {
-      window.location.href = 'shealon-thank-you.html';
-    }
-  });
 })();
 </script>
 
