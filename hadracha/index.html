@@ -169,13 +169,21 @@ p+p{margin-top:1em}
 .hero-proof-item{max-width:320px;margin:0 auto;width:100%}
 .hero h1{margin-top:18px}
 
-.hero-form-card{max-width:480px;margin:40px auto 0}
-.hero-cta-label{font-family:var(--font-head);font-weight:700;font-size:1.25rem;color:var(--ink);margin-bottom:10px;text-align:center}
-.hero-promise{font-size:.96rem;font-weight:600;color:var(--gold-deep);line-height:1.55;margin-bottom:14px;text-align:center}
-.scroll-arrow{display:none;justify-content:center;color:var(--gold);margin-bottom:10px;animation:bounceArrow 1.4s ease-in-out infinite}
-.scroll-arrow svg{width:22px;height:22px}
-@keyframes bounceArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-@media (max-width:760px){.scroll-arrow{display:flex}}
+.hero-form-card{
+  max-width:460px;margin:40px auto 0;position:relative;
+  background:linear-gradient(180deg,#fff,var(--gold-tint));
+  border:1px solid rgba(169,118,27,0.22);
+  box-shadow:0 24px 54px rgba(20,43,32,0.16),0 2px 10px rgba(20,43,32,0.06);
+}
+.hero-form-icon{
+  display:flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:50%;margin:0 auto 14px;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:var(--ink-deep);box-shadow:0 10px 22px rgba(169,118,27,0.34);
+}
+.hero-form-icon svg{width:24px;height:24px}
+.hero-cta-label{font-family:var(--font-head);font-weight:700;font-size:1.3rem;color:var(--ink);margin-bottom:8px;text-align:center}
+.hero-promise{font-size:.92rem;font-weight:600;color:var(--gold-deep);line-height:1.5;margin-bottom:22px;text-align:center}
 
 .lessons{display:flex;flex-direction:column;gap:22px;max-width:680px;margin:0 auto}
 .lesson{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px}
@@ -200,9 +208,6 @@ p+p{margin-top:1em}
 .consent-field{margin-bottom:16px}
 .consent-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.86rem;color:var(--ink-soft);line-height:1.5}
 .consent-label input{flex:0 0 auto;width:18px;height:18px;margin-top:2px;accent-color:var(--gold)}
-.whats-included{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.whats-included-item{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;color:var(--ink-soft)}
-.whats-included-item svg{width:16px;height:16px;flex:0 0 auto;color:var(--gold-deep)}
 .hp{position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;width:0;overflow:hidden}
 .error-msg{display:none;color:#8a3b1f;background:#f6e3d6;border-radius:10px;padding:10px 14px;font-size:.92rem;margin-top:12px}
 .error-msg.show{display:block}
@@ -290,9 +295,11 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     </ul>
 
     <div class="form-card hero-form-card reveal" style="animation-delay:200ms" id="formSection">
+      <div class="hero-form-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
       <p class="hero-cta-label">שלחו לי את ההדרכה בחינם</p>
-      <p class="hero-promise">הדרכה קצרה בת 15 דקות (הקלטה + מצגת) — גישה מיידית למייל, ללא עלות</p>
-      <div class="scroll-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+      <p class="hero-promise">הדרכה קצרה בת 15 דקות (הקלטה + מצגת) · גישה מיידית למייל · ללא עלות</p>
 
       <form id="leadForm" novalidate>
         <div class="field">
@@ -319,21 +326,6 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
       </form>
 
       <p class="cta-note">בלי טלפון. בלי שאלון התאמה. ובלי צורך לדבר עם אף אחד כדי לקבל אותה.</p>
-
-      <div class="whats-included">
-        <div class="whats-included-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>הדרכה קצרה</span>
-        </div>
-        <div class="whats-included-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="12" width="5" height="7" rx="2"/><rect x="17" y="12" width="5" height="7" rx="2"/></svg>
-          <span>תרגול מונחה</span>
-        </div>
-        <div class="whats-included-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-          <span>15 דקות בסך הכל</span>
-        </div>
-      </div>
     </div>
 
     <div class="hero-proof reveal" style="animation-delay:320ms">
