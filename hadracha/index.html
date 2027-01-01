@@ -196,7 +196,7 @@ p+p{margin-top:1em}
 
 .form-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:34px 26px;box-shadow:var(--shadow);max-width:520px;margin:0 auto}
 .field{margin-bottom:20px}
-.field label{display:block;font-size:.9rem;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
+.field label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .field input{
   width:100%;font-family:inherit;font-size:1.02rem;padding:16px 18px;
   border-radius:14px;border:1.5px solid var(--line);background:var(--bg);
@@ -308,7 +308,7 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
         </div>
         <div class="field">
           <label for="lf-email">האימייל שלך</label>
-          <input id="lf-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <input id="lf-email" name="email" type="email" placeholder="מה המייל שלך" required autocomplete="email">
         </div>
         <!-- honeypot — hidden from real visitors, spam bots tend to fill every field -->
         <div class="hp" aria-hidden="true">
