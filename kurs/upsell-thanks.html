@@ -323,10 +323,13 @@ body{padding-bottom:0}
 .ty-check svg{width:38px;height:38px}
 .ty-hero h1{color:var(--on-dark);font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.3;font-weight:800;max-width:22ch;margin:0 auto}
 .ty-hero h1 em{font-style:normal;color:var(--gold-soft)}
-.ty-hero .lead{max-width:36ch;margin:18px auto 0}
+.ty-hero .lead{max-width:36ch;margin:18px auto 0;line-height:1.85}
+.ty-hero .lead+.lead{margin-top:26px}
 .two-courses{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}
 .tc-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow-sm)}
 .tc-card .tc-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-deep);background:var(--gold-tint);border:1px solid rgba(169,118,27,0.32);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.tc-card .tc-img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 16px}
+.next-steps .step-img{display:block;width:100%;max-width:460px;height:auto;border-radius:12px;margin-top:14px}
 .tc-card h3{font-size:1.08rem;margin-bottom:6px;line-height:1.35}
 .tc-card .tc-when{font-weight:700;color:var(--ink);margin-bottom:8px;font-size:.98rem}
 .tc-card p{font-size:.95rem}
@@ -354,7 +357,9 @@ body{padding-bottom:0}
     <div class="wrap">
       <div class="ty-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h1>תודה! <em>מביקורת לחמלה</em> בדרך אליך</h1>
-      <p class="lead">ההזמנה התקבלה. פרטי הגישה ל"מביקורת לחמלה" ולבונוס, הסוויש הדיגיטלי, נשלחים אליך למייל. הקורס שרכשת קודם, "איך להפסיק לפחד מהתקף החרדה הבא", ממשיך להיות שלך, ושני הקורסים בנויים להשלים זה את זה.</p>
+      <p class="lead">ההזמנה התקבלה.</p>
+      <p class="lead">פרטי הגישה ל"מביקורת לחמלה" ולבונוס, הסוויש הדיגיטלי, נשלחים אליך למייל.</p>
+      <p class="lead">הקורס שרכשת קודם, "איך להפסיק לפחד מהתקף החרדה הבא", ממשיך להיות שלך, ושני הקורסים בנויים להשלים זה את זה.</p>
     </div>
   </header>
 
@@ -364,12 +369,14 @@ body{padding-bottom:0}
       <h2 class="center">איך שני הקורסים משלימים זה את זה</h2>
       <div class="two-courses">
         <div class="tc-card">
+          <img class="tc-img" src="img/mockup-v3.webp" alt="הקורס: איך להפסיק לפחד מהתקף החרדה הבא" loading="lazy">
           <span class="tc-tag">הקורס שרכשת קודם</span>
           <h3>איך להפסיק לפחד מהתקף החרדה הבא</h3>
           <p class="tc-when">מה לעשות ברגע שהתחושה מופיעה</p>
           <p>ללמוד לזהות את הסחרור כשהוא מתחיל ולהגיב אחרת לתחושות בגוף: לתייג, להסכים, לצפות, לווסת את הגוף ולהמשיך הלאה, בלי להוסיף לתחושה עוד שכבה של פחד.</p>
         </div>
         <div class="tc-card">
+          <img class="tc-img" src="img/mockup-compassion.webp" alt="הקורס: מביקורת לחמלה" loading="lazy">
           <span class="tc-tag">הקורס שרכשת עכשיו</span>
           <h3>מביקורת לחמלה</h3>
           <p class="tc-when">מה לומר לעצמך אחרי</p>
@@ -390,8 +397,8 @@ body{padding-bottom:0}
       <h2 class="center">שלושה צעדים להתחלה</h2>
       <ol class="next-steps">
         <li><div><h3>לבדוק את המייל</h3><p>פרטי הגישה לקורסים נשלחים לכתובת שהזנת בהזמנה. אם לא הגיע מייל תוך כמה דקות, כדאי לבדוק גם בלשונית "קידומי מכירות" או בתיבת הספאם.</p></div></li>
-        <li><div><h3>להתחיל משיעור 1</h3><p>ההמלצה היא להתחיל מהקורס "איך להפסיק לפחד מהתקף החרדה הבא", משיעור 1, ולהמשיך ממנו לפי הסדר, בקצב שלך. כשזה מרגיש נכון, אפשר להוסיף את "מביקורת לחמלה", שמתחיל במבוא ובפרוטוקול מביקורת לחמלה. הגישה לשני הקורסים פתוחה לשנתיים מרגע הרכישה.</p></div></li>
-        <li><div><h3>לנסות את הסוויש הדיגיטלי</h3><p>האפליקציה מלווה אותך צעד אחר צעד ביצירת תגובה חדשה, והיא יכולה לעזור גם בהתמודדות עם המחשבות שעולות בהקשר של התקפי חרדה. חשוב לנסות אותה מתוך משחקיות וסקרנות. אפשר לחזור אליה בכל פעם שיש רצון לתרגל.</p></div></li>
+        <li><div><h3>להתחיל משיעור 1</h3><p>ההמלצה היא להתחיל מהקורס "איך להפסיק לפחד מהתקף החרדה הבא", משיעור 1, ולהמשיך ממנו לפי הסדר, בקצב שלך. כשזה מרגיש נכון, אפשר להוסיף את "מביקורת לחמלה", שמתחיל במבוא ובפרוטוקול מביקורת לחמלה. הגישה לשני הקורסים פתוחה לשנתיים מרגע הרכישה.</p><img class="step-img" src="img/course-lesson-1.webp" alt="שיעור 1 בקורס איך להפסיק לפחד מהתקף החרדה הבא, בפלטפורמת הלימוד" loading="lazy" width="1590" height="1030"></div></li>
+        <li><div><h3>לנסות את הסוויש הדיגיטלי</h3><p>האפליקציה מלווה אותך צעד אחר צעד ביצירת תגובה חדשה, והיא יכולה לעזור גם בהתמודדות עם המחשבות שעולות בהקשר של התקפי חרדה. חשוב לנסות אותה מתוך משחקיות וסקרנות. אפשר לחזור אליה בכל פעם שיש רצון לתרגל.</p><img class="step-img" src="img/compassion-bonus-swish.webp" alt="סוויש דיגיטלי, אפליקציה ליצירת תגובה חדשה, עם מסכי התהליך בטלפון" loading="lazy" width="1200" height="800"></div></li>
       </ol>
 
       <div class="ty-sign">
