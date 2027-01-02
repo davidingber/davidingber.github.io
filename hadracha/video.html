@@ -81,12 +81,6 @@ h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp
 .audio-placeholder .audio-ic{font-size:1.2rem}
 .step-label{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:1.02rem;margin-top:28px;margin-bottom:10px}
 .step-num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--gold-soft);font-family:var(--font-head);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
-.premium-card{margin-top:28px;text-align:center;background:var(--bg-soft);border:2px dashed rgba(169,118,27,0.45);border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow-sm)}
-.premium-eyebrow{font-weight:700;color:var(--gold-deep);font-size:.92rem;margin-bottom:6px}
-.premium-title{font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:1.25rem;margin-bottom:18px;line-height:1.35}
-.premium-mock{margin:0 auto 18px;max-width:420px}
-.premium-mock img{width:100%;height:auto;border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)}
-.premium-desc{color:var(--ink-soft);font-size:.96rem;line-height:1.6;max-width:48ch;margin:0 auto}
 .highlight{background:var(--gold-tint);border:1px solid rgba(169,118,27,0.3);border-inline-start:4px solid var(--gold);border-radius:var(--radius-sm);padding:20px 22px;color:var(--ink);font-weight:600;font-size:1.02rem;line-height:1.6;max-width:60ch;margin:32px auto 0;text-align:right}
 .center{text-align:center}
 .section-title{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp(1.4rem,4.6vw,1.8rem);margin-bottom:20px}
@@ -106,6 +100,14 @@ h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp
 .cta{appearance:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1.08rem;font-weight:700;width:100%;min-height:56px;padding:16px 24px;border-radius:15px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--ink-deep);box-shadow:0 12px 28px rgba(169,118,27,0.32);transition:transform .18s var(--ease),box-shadow .18s var(--ease);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(169,118,27,0.4)}
 .cta-wrap{max-width:420px;margin:26px auto 0}
+.bridge-card{position:relative;margin-top:40px;background:var(--bg-soft);border:2px dashed var(--gold);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm);text-align:center}
+.bridge-card::before,.bridge-card::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold) , var(--shadow-sm)}
+.bridge-card::before{right:-14px}
+.bridge-card::after{left:-14px}
+.bridge-eyebrow{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--gold-deep);margin-bottom:8px}
+.bridge-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:18px;text-wrap:balance}
+.bridge-img{width:100%;max-width:360px;height:auto;border-radius:10px;display:block;margin:0 auto 18px;box-shadow:var(--shadow-sm)}
+.bridge-desc{color:var(--ink-soft);font-size:.98rem;margin-bottom:20px;max-width:46ch;margin-inline:auto}
 .spacer-l{height:40px}
 .signature{margin-top:8px;color:var(--ink-faint);font-size:.98rem;font-weight:600}
 .signature .role{color:var(--ink-faint);font-weight:400}
@@ -153,16 +155,12 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <p class="video-caption">דוד אינגבר, מה לעשות כשהחרדה עולה</p>
   </div>
 
-  <div class="premium-card reveal" style="animation-delay:190ms">
-    <p class="premium-eyebrow">רוצה להתקדם הלאה?</p>
-    <h2 class="premium-title">התהליך הקבוצתי שלי "חוזרים לסמוך על עצמנו"</h2>
-    <div class="premium-mock">
-      <img src="/panel/img/masa8/mockup.jpg" alt="מסע 8 השבועות מהישרדות להנהגה עצמית — מפגש קבוצתי בזום, אפליקציה אישית וליווי 1:1" width="1536" height="1024" loading="lazy">
-    </div>
-    <p class="premium-desc">צפית בהדרכה? זה הזמן להכיר את התהליך הפרימיום המלא — תהליך קבוצתי של 8 שבועות שילמד אותך לנהל את החרדה באופן שורשי, ויתן מענה גם למה שמתחת לה: לחזור לבטוח בעצמך, מתוך ביטחון וחמלה.</p>
-    <div class="cta-wrap" style="margin-top:20px">
-      <a class="cta" href="https://davidingber.co.il/panel/masa-8-zehuyot.html">להכרת התהליך המלא</a>
-    </div>
+  <div class="bridge-card reveal" style="animation-delay:190ms">
+    <p class="bridge-eyebrow">צפית בהדרכה? רוצה להתקדם הלאה?</p>
+    <h3 class="bridge-title">התהליך הקבוצתי "חוזרים לסמוך על עצמנו"</h3>
+    <img class="bridge-img" src="/panel/img/masa8/mockup.jpg" alt="מוקאפ של התהליך הקבוצתי חוזרים לסמוך על עצמנו">
+    <p class="bridge-desc">זה הזמן להכיר את התהליך הפרימיום המלא: תהליך שילמד אותך לנהל את החרדה באופן שורשי, וייתן מענה גם למה שמתחת לה — לחזור לסמוך על עצמך, מתוך ביטחון וחמלה.</p>
+    <a href="https://davidingber.co.il/panel/masa-8-zehuyot.html" class="cta">להכרת התהליך המלא</a>
   </div>
 
   <p class="step-label reveal" style="animation-delay:195ms"><span class="step-num">2</span> קובץ שמע לזמן של חרדה</p>

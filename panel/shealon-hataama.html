@@ -128,6 +128,13 @@ textarea::placeholder{color:var(--ink-faint)}
 
 .final-note{max-width:52ch;margin:0 auto;text-align:center;color:var(--ink-soft)}
 .final-note p{margin-top:.7em}
+.video-card{margin:0 auto;max-width:720px;width:calc(100% + 40px);margin-left:-20px;margin-right:-20px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--ink-deep)}
+.video-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video-caption{margin-top:10px;font-size:.92rem;color:var(--ink-faint);text-align:center}
+.play-overlay{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,43,32,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.play-overlay:hover{background:rgba(20,43,32,.4)}
+.play-overlay .play-ic{width:74px;height:74px;border-radius:50%;background:rgba(251,246,234,.95);color:var(--ink);display:grid;place-items:center;font-size:1.7rem;padding-inline-start:5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 
 
 .signature{text-align:center;margin-top:6px;color:var(--ink-faint);font-size:.98rem;font-weight:600}
@@ -363,6 +370,13 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
 
     <div class="spacer-m"></div>
 
+    <div class="video-card reveal" style="animation-delay:0ms">
+      <div class="video-wrap" id="fitVideoWrap"></div>
+      <p class="video-caption">דוד אינגבר, לקראת שיחת ההתאמה</p>
+    </div>
+
+    <div class="spacer-m"></div>
+
     <button type="submit" class="cta" id="submitBtn">שליחת השאלון ותיאום פגישה עם דוד</button>
     <div class="error-msg" id="errorMsg"></div>
     <p class="cta-note">הפרטים שלך נשמרים באופן פרטי ולא יועברו לגורם שלישי. לפרטים נוספים ראו <a href="/privacy/" style="color:var(--gold-deep)">מדיניות הפרטיות</a>.</p>
@@ -581,5 +595,45 @@ document.querySelectorAll('.opt input').forEach(function (input) {
 </script>
 
 <script>try{var q=new URLSearchParams(location.search),r=q.get("ref")||q.get("utm_content");if(r)localStorage.setItem("ad_ref",r);}catch(e){}</script>
+
+<script>
+/*
+ * קובץ הווידאו לקראת שיחת ההתאמה: panel/shealon-intro.mp4 (הועלה).
+ */
+(function () {
+  var wrap = document.getElementById('fitVideoWrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<video id="fitVideo" src="/panel/shealon-intro.mp4" controls playsinline preload="metadata"></video>'
+    + '<button type="button" class="play-overlay" id="fitPlayBtn" aria-label="הפעלת הסרטון"><span class="play-ic">▶</span></button>';
+  var vid = document.getElementById('fitVideo');
+  var playBtn = document.getElementById('fitPlayBtn');
+
+  vid.addEventListener('play', function () { playBtn.style.display = 'none'; });
+  vid.addEventListener('pause', function () { if (!vid.ended) playBtn.style.display = 'flex'; });
+  playBtn.addEventListener('click', function () {
+    vid.muted = false;
+    vid.play().catch(function () {});
+  });
+  vid.muted = false;
+  var autoP = vid.play();
+  if (autoP && autoP.catch) autoP.catch(function () { vid.pause(); });
+
+  var vtSent = {}, vtRef = '';
+  try { vtRef = localStorage.getItem('ad_ref') || ''; } catch (err) {}
+  var vtTrack = function (name, params) {
+    var key = name + (params.percent || '');
+    if (vtSent[key]) return; vtSent[key] = true;
+    params.video = 'shealon'; if (vtRef) params.ref = vtRef;
+    try { if (window.fbq) fbq('trackCustom', name, params); } catch (err) {}
+  };
+  vid.addEventListener('play', function () { vtTrack('VideoPlay', {}); });
+  vid.addEventListener('timeupdate', function () {
+    var d = vid.duration; if (!d) return;
+    var p = vid.currentTime / d * 100;
+    [25, 50, 75].forEach(function (m) { if (p >= m) vtTrack('VideoProgress', { percent: m }); });
+  });
+  vid.addEventListener('ended', function () { vtTrack('VideoProgress', { percent: 100 }); });
+})();
+</script>
 </body>
 </html>
