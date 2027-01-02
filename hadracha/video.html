@@ -64,13 +64,9 @@ body::before{
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--ink);background:var(--gold-tint);border:1px solid rgba(169,118,27,0.32);padding:8px 16px;border-radius:999px}
 h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp(1.9rem,6.4vw,2.6rem);line-height:1.24;text-wrap:balance;margin-top:16px}
 .sub{font-size:1.1rem;color:var(--ink-soft);margin-top:16px;max-width:52ch;margin-inline:auto}
-.video-card{margin-top:32px;margin-left:-20px;margin-right:-20px;text-align:right}
+.video-card{margin-top:32px;text-align:right}
 .video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--ink-deep)}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.play-overlay{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(20,43,32,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
-.play-overlay:hover{background:rgba(20,43,32,.4)}
-.play-overlay .play-ic{width:74px;height:74px;border-radius:50%;background:rgba(251,246,234,.95);color:var(--ink);display:grid;place-items:center;font-size:1.7rem;padding-inline-start:5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,var(--ink),var(--ink-deep));color:rgba(255,255,255,.92);text-align:center;padding:20px}
 .video-placeholder .play-ic{width:56px;height:56px;border-radius:50%;background:rgba(224,190,114,0.18);border:1.5px solid rgba(224,190,114,0.45);display:grid;place-items:center;font-size:1.3rem;color:var(--gold-soft)}
 .video-placeholder p{font-size:.98rem;color:rgba(255,255,255,.8);max-width:30ch}
@@ -295,44 +291,67 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
 
 <script>
 /*
- * קובץ הווידאו של ההדרכה "מה לעשות כשהחרדה עולה": hadracha/guide.mp4 (הועלה).
+ * הדבק כאן קישור embed לסרטון ההדרכה "מה לעשות כשהחרדה עולה".
+ * יוטיוב: https://www.youtube.com/embed/VIDEO_ID (מומלץ להעלות כ"לא רשום"/Unlisted)
+ * וימאו:  https://player.vimeo.com/video/VIDEO_ID
+ * עד שתדביק קישור אמיתי, יוצג פלייסהולדר במקום הסרטון.
  */
-var VIDEO_SRC = "/hadracha/guide.mp4";
+var VIDEO_EMBED_URL = "https://www.youtube.com/embed/U1TSLnIra6A";
 
 (function () {
-  var wrap = document.getElementById('videoWrap');
-  wrap.innerHTML = '<video id="guideVideo" src="' + VIDEO_SRC + '" controls playsinline preload="metadata"></video>'
-    + '<button type="button" class="play-overlay" id="guidePlayBtn" aria-label="הפעלת הסרטון"><span class="play-ic">▶</span></button>';
-  var vid = document.getElementById('guideVideo');
-  var playBtn = document.getElementById('guidePlayBtn');
-
-  vid.addEventListener('play', function () { playBtn.style.display = 'none'; });
-  vid.addEventListener('pause', function () { if (!vid.ended) playBtn.style.display = 'flex'; });
-  playBtn.addEventListener('click', function () {
-    vid.muted = false;
-    vid.play().catch(function () {});
-  });
-  // ניסיון הפעלה אוטומטית עם קול; אם הדפדפן חוסם (ברוב המקרים), נשאר לחצן ההפעלה
-  vid.muted = false;
-  var p = vid.play();
-  if (p && p.catch) p.catch(function () { vid.pause(); });
-
-  // מעקב צפייה: אירועי פיקסל VideoPlay ו-VideoProgress (25/50/75/100) עם ה-ref של המודעה
-  var vtSent = {}, vtRef = '';
-  try { vtRef = localStorage.getItem('ad_ref') || ''; } catch (err) {}
-  var vtTrack = function (name, params) {
-    var key = name + (params.percent || '');
-    if (vtSent[key]) return; vtSent[key] = true;
-    params.video = 'guide'; if (vtRef) params.ref = vtRef;
-    try { if (window.fbq) fbq('trackCustom', name, params); } catch (err) {}
-  };
-  vid.addEventListener('play', function () { vtTrack('VideoPlay', {}); });
-  vid.addEventListener('timeupdate', function () {
-    var d = vid.duration; if (!d) return;
-    var p = vid.currentTime / d * 100;
-    [25, 50, 75].forEach(function (m) { if (p >= m) vtTrack('VideoProgress', { percent: m }); });
-  });
-  vid.addEventListener('ended', function () { vtTrack('VideoProgress', { percent: 100 }); });
+  if (VIDEO_EMBED_URL && VIDEO_EMBED_URL.indexOf('PASTE_YOUR') !== 0) {
+    var wrap = document.getElementById('videoWrap');
+    var isYT = VIDEO_EMBED_URL.indexOf('youtube.com') !== -1;
+    var src = VIDEO_EMBED_URL;
+    if (isYT) {
+      src += (src.indexOf('?') === -1 ? '?' : '&') + 'cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    }
+    wrap.innerHTML = '<iframe id="ytFrame" src="' + src + '" title="דוד אינגבר" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    if (isYT) {
+    // מעקב צפייה: אירועי פיקסל VideoPlay ו-VideoProgress (25/50/75/100) עם ה-ref של המודעה
+    var vtSent = {}, vtTimer = null, vtRef = '';
+    try { vtRef = localStorage.getItem('ad_ref') || ''; } catch (err) {}
+    var vtTrack = function (name, params) {
+      var key = name + (params.percent || '');
+      if (vtSent[key]) return; vtSent[key] = true;
+      params.video = 'guide'; if (vtRef) params.ref = vtRef;
+      try { if (window.fbq) fbq('trackCustom', name, params); } catch (err) {}
+    };
+    var vtState = function (e) {
+      try {
+        var pl = e.target;
+        if (e.data === 1) {
+          vtTrack('VideoPlay', {});
+          if (!vtTimer) vtTimer = setInterval(function () {
+            var d = pl.getDuration(); if (!d) return;
+            var p = pl.getCurrentTime() / d * 100;
+            [25, 50, 75].forEach(function (m) { if (p >= m) vtTrack('VideoProgress', { percent: m }); });
+          }, 1000);
+        } else {
+          if (vtTimer) { clearInterval(vtTimer); vtTimer = null; }
+          if (e.data === 0) vtTrack('VideoProgress', { percent: 100 });
+        }
+      } catch (err) {}
+    };
+      // כיבוי כתוביות יוטיוב (גם אם הצופה הפעיל "הצג תמיד כתוביות")
+      window.onYouTubeIframeAPIReady = function () {
+        try {
+          var kill = function (pl) { try { pl.unloadModule('captions'); pl.unloadModule('cc'); } catch (err) {} };
+          new YT.Player('ytFrame', { events: {
+            onReady: function (e) { kill(e.target); },
+            onStateChange: function (e) {
+              kill(e.target);
+              vtState(e);
+              if (e.data === 1) { var n = 0, t = setInterval(function () { kill(e.target); if (++n > 15) clearInterval(t); }, 1000); }
+            }
+          } });
+        } catch (err) {}
+      };
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  }
 })();
 </script>
 
