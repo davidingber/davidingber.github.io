@@ -98,6 +98,11 @@ h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp
 .cta{appearance:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1.08rem;font-weight:700;width:100%;min-height:56px;padding:16px 24px;border-radius:15px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--ink-deep);box-shadow:0 12px 28px rgba(169,118,27,0.32);transition:transform .18s var(--ease),box-shadow .18s var(--ease);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(169,118,27,0.4)}
 .cta-wrap{max-width:420px;margin:26px auto 0}
+.bridge-card{margin-top:40px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm);text-align:center}
+.bridge-eyebrow{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--gold-deep);margin-bottom:8px}
+.bridge-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:18px;text-wrap:balance}
+.bridge-img{width:100%;max-width:360px;height:auto;border-radius:10px;display:block;margin:0 auto 18px;box-shadow:var(--shadow-sm)}
+.bridge-desc{color:var(--ink-soft);font-size:.98rem;margin-bottom:20px;max-width:46ch;margin-inline:auto}
 .spacer-l{height:40px}
 .signature{margin-top:8px;color:var(--ink-faint);font-size:.98rem;font-weight:600}
 .signature .role{color:var(--ink-faint);font-weight:400}
@@ -144,10 +149,11 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <p class="video-caption">דוד אינגבר, מה לעשות כשהחרדה עולה</p>
   </div>
 
-  <figure class="reveal" style="animation-delay:185ms;max-width:420px;margin:26px auto 0;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow-sm)">
-    <img src="/panel/img/masa8/mockup.jpg" alt="מוקאפ של התהליך הקבוצתי חוזרים לסמוך על עצמנו" style="width:100%;height:auto;border-radius:10px;display:block">
-  </figure>
-  <div class="cta-wrap reveal" style="animation-delay:190ms">
+  <div class="bridge-card reveal" style="animation-delay:190ms">
+    <p class="bridge-eyebrow">רוצה להתקדם הלאה?</p>
+    <h3 class="bridge-title">התהליך הקבוצתי "חוזרים לסמוך על עצמנו"</h3>
+    <img class="bridge-img" src="/panel/img/masa8/mockup.jpg" alt="מוקאפ של התהליך הקבוצתי חוזרים לסמוך על עצמנו">
+    <p class="bridge-desc">8 שבועות של עבודה קבוצתית חיה, ליווי אישי ואפליקציה תומכת — לקחת את מה שלמדת כאן צעד אחד הלאה.</p>
     <a href="https://davidingber.co.il/panel/masa-8-zehuyot.html" class="cta">להכרת התהליך המלא</a>
   </div>
 
