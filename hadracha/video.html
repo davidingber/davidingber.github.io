@@ -105,7 +105,7 @@ h1{font-family:var(--font-head);color:var(--ink);font-weight:700;font-size:clamp
 .bridge-card::before{right:-14px}
 .bridge-card::after{left:-14px}
 .bridge-eyebrow{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--gold-deep);margin-bottom:8px}
-.bridge-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:18px;text-wrap:balance}
+.bridge-title{font-family:var(--font-head);font-size:clamp(1.55rem,6vw,2rem);font-weight:700;color:var(--ink);line-height:1.28;margin-bottom:18px;text-wrap:balance}
 .bridge-img{width:100%;max-width:360px;height:auto;border-radius:10px;display:block;margin:0 auto 18px;box-shadow:var(--shadow-sm)}
 .bridge-desc{color:var(--ink-soft);font-size:.98rem;margin-bottom:20px;max-width:46ch;margin-inline:auto}
 .spacer-l{height:40px}
@@ -155,14 +155,6 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <p class="video-caption">דוד אינגבר, מה לעשות כשהחרדה עולה</p>
   </div>
 
-  <div class="bridge-card reveal" style="animation-delay:190ms">
-    <p class="bridge-eyebrow">צפית בהדרכה? רוצה להתקדם הלאה?</p>
-    <h3 class="bridge-title">התהליך הקבוצתי "חוזרים לסמוך על עצמנו"</h3>
-    <img class="bridge-img" src="/panel/img/masa8/mockup.jpg" alt="מוקאפ של התהליך הקבוצתי חוזרים לסמוך על עצמנו">
-    <p class="bridge-desc">זה הזמן להכיר את התהליך הפרימיום המלא: תהליך שילמד אותך לנהל את החרדה באופן שורשי, וייתן מענה גם למה שמתחת לה — לחזור לסמוך על עצמך, מתוך ביטחון וחמלה.</p>
-    <a href="https://davidingber.co.il/panel/masa-8-zehuyot.html" class="cta">להכרת התהליך המלא</a>
-  </div>
-
   <p class="step-label reveal" style="animation-delay:195ms"><span class="step-num">2</span> קובץ שמע לזמן של חרדה</p>
   <div class="audio-card reveal" style="animation-delay:200ms">
     <div class="audio-head">
@@ -195,6 +187,14 @@ body.a11y-reduce *{animation:none!important;transition:none!important;scroll-beh
     <div class="cta-wrap" style="margin-top:0">
       <a class="cta" href="guide-presentation.pdf" download>הורדת המצגת (PDF)</a>
     </div>
+  </div>
+
+  <div class="bridge-card reveal" style="animation-delay:215ms">
+    <p class="bridge-eyebrow">צפית בהדרכה? רוצה להתקדם הלאה?</p>
+    <h3 class="bridge-title">התהליך הקבוצתי "חוזרים לסמוך על עצמנו"</h3>
+    <img class="bridge-img" src="/panel/img/masa8/mockup.jpg" alt="מוקאפ של התהליך הקבוצתי חוזרים לסמוך על עצמנו">
+    <p class="bridge-desc">זה הזמן להכיר את התהליך הפרימיום המלא: תהליך שילמד אותך לנהל את החרדה באופן שורשי, וייתן מענה גם למה שמתחת לה — לחזור לסמוך על עצמך, מתוך ביטחון וחמלה.</p>
+    <a href="https://davidingber.co.il/panel/masa-8-zehuyot.html" class="cta">להכרת התהליך המלא</a>
   </div>
 
   <div class="highlight reveal" style="animation-delay:220ms">המטרה כאן היא לא להעלים את החרדה תוך שתי דקות. המטרה היא לדעת בדיוק מה לעשות ברגע שהיא מתחילה לעלות — כדי שהיא תפסיק להיות זו שקובעת לך מה אפשר לעשות.</div>
